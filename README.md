@@ -31,3 +31,18 @@ Manual cleanup is error-prone and time-consuming.
 ---
 
 ## 📁 Project Structure
+ansible-log-cleanup/
+├── inventory
+├── cleanup.yml
+├── files/
+│ └── log_cleanup.sh
+├── README.md
+└── .gitignore
+
+
+## ⚙️ How It Works
+1. Ansible copies the log cleanup script to the managed node
+2. Cron runs the script daily
+3. Script deletes `.log` files older than 7 days
+4. Email alert is sent to the admin
+5. Execution is logged in `/tmp/cleanup.log`
