@@ -1,0 +1,30 @@
+---
+- name: Log Cleanup Automation with Email Alert
+  hosts: servers
+  become: yes
+
+  tasks:
+    - name: Install mail utility
+      apt:
+        name: mailutils
+        state: present
+        update_cache: yes
+
+    - name: Send test email (email setup verification)
+      shell: |
+        echo "Email alert system configured successfully " \
+        | mail -s "Ansible Email Test" youemail@example.com
+
+    - name: Copy log cleanup script
+      copy:
+        src: files/log_cleanup.sh
+        dest: /usr/local/bin/log_cleanup.sh
+        mode: '0755'
+
+    - name: Create cron job
+      cron:
+        name: "Daily Log Cleanup"
+        minute: "0"
+        hour: "2"
+        job: "/usr/local/bin/log_cleanup.sh"
+
